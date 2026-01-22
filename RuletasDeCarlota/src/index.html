@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ruletas de carlota</title>
+  <link rel="stylesheet" href="./styles/styleBase.css" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500&display=swap" rel="stylesheet">
+  <audio id="alarmAudio" src="./assets/audio/alarm.wav" preload="auto"></audio>
+
+
+
+
+</head>
+<body>
+    <!-- traductor -->
+    
+  
+    <!-- MENÚ INICIAL -->
+    <div id="menu" class="menu">  
+      <div class="lang-selector">
+        <button id="lang-btn" class="lang-toggle">Español</button>
+        <div id="lang-menu" class="lang-menu hidden">
+          <div class="lang-option" data-lang="es">🇪🇸 Español</div>
+          <div class="lang-option" data-lang="en">🇬🇧 English</div>
+        </div>
+      </div>
+      <h1 data-i18n="title">Las ruletas<br>de Carlota</h1>
+    <h2 data-i18n="subtitle">Un juego sobre dar<br>y recibir placer</h2>
+    <button id="startBtn" class="turn-continue" data-i18n="continue">continuar</button>
+  </div>
+
+  <!-- SELECCIÓN DE JUEGO -->
+  <div id="jugarSelector" class="menu hidden">
+    <div class="mode-selection">
+      <button id="jugadaAsistidaBtn" class="turn-continue" data-i18n="play">jugar</button>
+      <button id="tutorialBtn" class="turn-continue">tutorial</button>
+      <script> document.getElementById("tutorialBtn").addEventListener("click", () => { window.open("https://wetcarlota.com", "_blank")}); </script>
+    </div>
+  </div>
+
+  <!-- SELECCIÓN DE CANTIDAD DE TURNOS -->
+  <div id="turnSelector" class="menu hidden">
+    <h2  data-i18n="turns">cantidad de turnos</h2>
+    <div class="turn-options">
+      <button class="turn-btn" data-turns="2">2</button>
+      <button class="turn-btn" data-turns="6">6</button>
+      <button class="turn-btn" data-turns="9">9</button>
+    </div>
+  </div>
+
+  <!-- CONFIGURAR JUGADORES -->
+  <div id="playerConfig" class="menu hidden">
+    <h2 data-i18n="names">nombres de los jugadores</h2>
+    <div id="playersContainer">
+      <!-- Campos de jugadores se añaden dinámicamente -->
+    </div>
+    <!--<button id="addPlayerBtn">añadir más jugadores</button>-->
+    <!--<button id="removePlayerBtn">eliminar jugador</button>-->
+    <br><br>
+    <button id="startGameBtn" class="turn-continue" data-i18n="start">empezar</button>
+  </div>
+
+  <!-- PANTALLA DE TURNO -->
+  <div id="turnScreen" class="menu hidden">
+    <p id="turnsLeft" class="opacity" data-i18n="turnsLeft">Turnos restantes: 0</p>
+    <p class="turn-label" data-i18n="turnOf">Es el turno de:</p>
+    <p id="currentPlayerName" class="turn-player">Jugador A</p>
+    <button id="continueBtn" class="turn-continue" data-i18n="continue">continuar</button>
+  </div>
+
+  <!-- PANTALLA DE RULETAS -->
+  <div id="wheelScreen" class="menu hidden">
+    <div class="wheel-section">
+      <button class="wheel-btn" id="timeBtn" data-i18n="labelTiempo">Tiempo</button>
+      <button class="wheel-btn" id="distanceBtn" data-i18n="labelDistancia">Distancia</button>
+      <button class="wheel-btn" id="roleBtn" data-i18n="labelRol">Rol</button>
+    </div>
+    <button id="rollBtn" class="turn-continue" data-i18n="spin">rodar ruletas</button>
+    <button id="showActions" class="turn-continue hidden" data-i18n="continue">continuar</button>
+  </div>
+
+  <!-- PANTALLA DE RESULTADO RULETAS -->
+  <div id="ActionsScreen" class="menu hidden">
+    <p id="time">Tiempo</p>
+    <p id="distance">Distancia</p>
+    <p id="action">Acción</p>
+    <button id="interactionBtn" class="turn-continue" data-i18n="continue">continuar</button>
+  </div>
+
+  <!-- PANTALLA DE RESULTADO JUGADOR TEXTO -->
+  <div id="InteractionScreen" class="menu hidden">
+    <p id="time2" class="hidden">Tiempo</p>
+    <p id="distance2" class="hidden">Distancia</p>
+    <p id="action2" class="hidden">Acción</p>
+    <div id="resumenContainer1" class="resumen-container">
+      <p id="textoResumen1" class="texto-resumen"></p>
+    </div>
+
+    <!-- Cuadro de texto -->
+    <textarea id="playerNote" placeholder="Explota de placer..." rows="3"></textarea> 
+
+    <div id="botonesNota" class="hidden">
+      <button id="cancelNoteBtn" class="turn-continue button-row">×</button>
+    </div>
+    <button id="saveNoteBtn" class="turn-continue spacing-bottom" data-i18n="continue">continuar</button>
+    <button id="ideas" class="wheel-btn" data-i18n="boxIdeas">caja de ideas</button>
+  </div>
+
+  <!-- PANTALLA DE CONFIRMACION TEXTO JUGADOR -->
+  <div id="confirmationScreen" class="menu hidden">
+    <h3 data-i18n="then">Entonces:</h3>
+    <p id="time3" class="hidden">Tiempo</p>
+    <p id="distance3" class="hidden">Distancia</p>
+    <p id="action3" class="hidden">Acción</p>
+
+    <div id="resumenContainer" class="resumen-container">
+      <p id="textoResumen" class="texto-resumen"></p>
+    </div>
+
+    <div id="notaGuardada" class="nota-container auto-expand"></div>
+    <p id="confirmationLabel" Class="bold">¿Aceptas?</p>
+
+    <button id="noAceptoNoteBtn" class="turn-continue button-row">No</button>
+    <button id="AceptoNoteBtn" class="turn-continue button-row" data-i18n="yes">Si</button>
+
+  </div>
+
+    <!-- PANTALLA DE INICIALIZACION DEL TIMER -->
+    <div id="startTimer" class="menu hidden">
+      <button id="startTimerBtn" class="turn-continue button-row" data-i18n="startTimer">Iniciar temporizador</button>
+    </div>
+
+
+  <div id="timerScreen" class="menu hidden">
+    <div class="timer-screen-layout">
+      <!-- Círculo del color del jugador -->
+      <div id="playerColorCircle" class="color-circle-timer"></div>
+      <div id="timerDisplay" class="timer-display">01:00</div>
+
+      <div id="timerButtons" class="timer-buttons">
+        <button id="startTimerBtn2" class="turn-continue hidden">↻</button>
+        <button id="resumeTimerBtn" class="turn-continue hidden">&#9654;</button>
+        <button id="pauseTimerBtn" class="turn-continue hidden">&#9208;</button>
+      </div>
+
+      <div id="timerActions">
+        <button id="reviewBtn" class="turn-continue spacing-bottom" data-i18n="continue">continuar</button> 
+      </div>
+    </div>
+  </div>
+
+
+
+  
+  
+  
+  <!-- PANTALLA DESCRIPCION JUGADA -->
+  <div id="reviewScreen" class="menu hidden">
+    <p id="playerOwner" class="spacing-bottom">Dueño de la jugada</p>
+    <p data-i18n="didRol">Acabas de asumir el rol de</p>
+    <p id="actionOwner" class="spacing-bottom bold h1-classic">Acción</p>
+    <button id="continueDescriptionBtn" class="turn-continue" data-i18n="continue">continuar</button>
+  </div>
+  
+
+    <!-- PANTALLA CALIFICACION -->
+  <div id="calificacionScreen" class="menu hidden">
+    <p id="jugadorRol" class="spacing-bottom">Dueño de la jugada</p>
+    <p id="texto-pregunta" class="texto-pregunta">pregunta</p>
+    <div class="calificacion-bar"> <span>1</span> <input type="range" min="1" max="5" value="3" id="calificacionSlider" class="calificacion-slider" /> <span>5</span> </div>
+    <p id="textoComplemento">texto complementario</p>
+    <button id="nextTurnBtn" class="turn-continue" data-i18n="continue">continuar</button>
+  </div>
+
+
+
+  <!-- PANTALLA FINAL DE TURNO -->
+  <div id="finalScreen" class="menu hidden">
+    <h1 data-i18n="gameOver">Juego finalizado</h1>
+    <button id="newGameBtn" class="turn-continue" data-i18n="newRound">empezar nueva ronda</button>
+  </div>
+
+    <!-- PANTALLA RESULTADOS -->
+  <div id="resultsScreen" class="menu hidden">
+    <button id="resultados" class="turn-continue" data-i18n="viewResults">ver resultados</button>
+    <div>
+      <p id="guiaResultados" class="guiaResultados spacing-bottom" data-i18n="screenshot">*Toma pantallazo al resultado, ya que <br>esta información no se guardará en<br> ningún lugar y <strong>desaparece para <br>siempre.</strong></p>
+    </div>
+  </div>
+
+
+<!-- PANTALLA RANKING -->
+<section id="rankingResultsScreen" class="menu hidden">
+  <div id="rankingContainer" class="resumen-container"></div>
+  
+  <!-- botón “siguiente” -->
+  <button id="nextRankingBtn" class="turn-continue" data-i18n="next">siguiente</button>
+  <button id="finishRankingBtn" class="turn-continue hidden" data-i18n="continue">continuar</button>
+
+</section>
+
+
+
+
+  <!-- Botón de información -->
+  <div id="infoBtnContainer">
+    <button id="infoBtn">?</button>
+  </div>
+  
+  <!-- Caja de texto información centrada -->
+    <div id="infoOverlay" class="info-overlay hidden">
+      <div class="infoBox">
+        <div class="infoBox-header"> 
+          <div class="info-header-buttons"> 
+          <button id="closeInfo" class="info-btn">×</button> 
+          </div> 
+        </div>
+        <p id="infoText">Texto de ayuda para esta página.</p>
+      </div>
+    </div>
+
+
+
+
+  <div id="errorModal" class="hidden modal">
+    <div class="modal-content">
+      <p id="errorMessage">Error</p>
+      <button onclick="closeErrorModal()" data-i18n="close">cerrar</button>
+    </div>
+  </div>
+
+  <div id="customAlert" class="custom-alert hidden"> 
+    <div class="custom-alert-content"> 
+      <p id="customAlertMessage">Mensaje de alerta</p> 
+      <button id="customAlertCloseBtn" data-i18n="close">cerrar</button> 
+    </div> 
+  </div>
+
+  <!-- Botón Volver Global FUERA de cualquier div oculto -->
+  <button id="backBtn" class="back-button" style="position: fixed; bottom: 1rem; left: 1rem; z-index: 1000;" data-i18n="back">volver</button>
+
+  <script src="./scripts/scriptBase.js"></script>
+  <script src="./scripts/i18n.js"></script>
+</body>
+</html>
